@@ -176,25 +176,25 @@ with st.sidebar:
 
 # ─────────────────────────── Routage des pages ───────────────────────────────
 if page == "🏠 Tableau de bord":
-    from pages.dashboard import render
+    from views.dashboard import render
     render()
 elif page == "💬 Chat IA":
-    from pages.chat import render
+    from views.chat import render
     render()
 elif page == "📅 Planning":
-    from pages.planning import render
+    from views.planning import render
     render()
 elif page == "🏖️ Absences & Congés":
-    from pages.absences import render
+    from views.absences import render
     render()
 elif page == "✅ Conformité":
-    from pages.compliance_view import render
+    from views.compliance_view import render
     render()
 elif page == "📊 Prévisions":
-    from pages.forecasting_view import render
+    from views.forecasting_view import render
     render()
 elif page == "👥 Employés":
-    from pages.employees import render
+    from views.employees import render
     render()
 
 # ─────────────────────────── Footer ──────────────────────────────────────────
