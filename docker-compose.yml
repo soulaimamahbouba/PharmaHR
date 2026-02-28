@@ -1,0 +1,94 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  PharmaHR Agent — Docker Compose
+#  Orchestre l'API FastAPI + l'UI Streamlit + volumes de données
+# ─────────────────────────────────────────────────────────────────────────────
+version: "3.9"
+
+services:
+  # ─────────────── API Backend (FastAPI) ──────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pharma-hr-api
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=PharmaHR Agent
+      - DEBUG=true
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4}
+      - LLM_TEMPERATURE=${LLM_TEMPERATURE:-0.3}
+      - DATABASE_URL=sqlite:///./data/pharma_hr.db
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+    networks:
+      - pharma-network
+
+  # ─────────────── UI Frontend (Streamlit) ───────────────
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pharma-hr-ui
+    command: >
+      streamlit run streamlit_app/app.py
+      --server.port=8501
+      --server.address=0.0.0.0
+      --server.headless=true
+      --browser.gatherUsageStats=false
+      --theme.primaryColor="#2E7D32"
+      --theme.backgroundColor="#FAFAFA"
+      --theme.secondaryBackgroundColor="#E8F5E9"
+      --theme.textColor="#212121"
+    ports:
+      - "8501:8501"
+    environment:
+      - APP_NAME=PharmaHR Agent
+      - DEBUG=true
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4}
+      - LLM_TEMPERATURE=${LLM_TEMPERATURE:-0.3}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - pharma-network
+
+  # ─────────────── Tests (optionnel) ─────────────────────
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pharma-hr-tests
+    command: pytest tests/ -v --tb=short
+    environment:
+      - APP_NAME=PharmaHR Agent Tests
+      - DEBUG=true
+    volumes:
+      - ./data:/app/data
+    profiles:
+      - test
+    networks:
+      - pharma-network
+
+networks:
+  pharma-network:
+    driver: bridge
+    name: pharma-hr-network

@@ -1,0 +1,183 @@
+{
+  "version": "2026-01",
+  "categories": [
+    {
+      "name": "Présence pharmaceutique",
+      "checks": [
+        {
+          "id": "PHARM-001",
+          "label": "Au moins 1 pharmacien (titulaire ou adjoint) présent pendant toutes les heures d'ouverture",
+          "regulation": "Art. L5125-20 CSP",
+          "severity": "critical",
+          "frequency": "daily"
+        },
+        {
+          "id": "PHARM-002",
+          "label": "Le pharmacien titulaire est présent au minimum 50% du temps d'ouverture hebdomadaire",
+          "regulation": "Art. R5125-37 CSP",
+          "severity": "warning",
+          "frequency": "weekly"
+        }
+      ]
+    },
+    {
+      "name": "Durée du travail",
+      "checks": [
+        {
+          "id": "WORK-001",
+          "label": "Durée hebdomadaire maximale de 35h (CDI temps plein)",
+          "regulation": "Art. L3121-27 Code du travail",
+          "severity": "warning",
+          "frequency": "weekly"
+        },
+        {
+          "id": "WORK-002",
+          "label": "Durée maximale absolue de 44h/semaine sur 12 semaines consécutives",
+          "regulation": "Art. L3121-22 Code du travail",
+          "severity": "critical",
+          "frequency": "weekly"
+        },
+        {
+          "id": "WORK-003",
+          "label": "Durée quotidienne maximale de 10h",
+          "regulation": "Art. L3121-18 Code du travail",
+          "severity": "critical",
+          "frequency": "daily"
+        },
+        {
+          "id": "WORK-004",
+          "label": "Repos quotidien minimum de 11h consécutives entre deux journées de travail",
+          "regulation": "Art. L3131-1 Code du travail",
+          "severity": "critical",
+          "frequency": "daily"
+        },
+        {
+          "id": "WORK-005",
+          "label": "Repos hebdomadaire minimum de 24h consécutives + 11h de repos quotidien = 35h",
+          "regulation": "Art. L3132-2 Code du travail",
+          "severity": "critical",
+          "frequency": "weekly"
+        },
+        {
+          "id": "WORK-006",
+          "label": "Pause minimum de 20 minutes toutes les 6h de travail consécutif",
+          "regulation": "Art. L3121-16 Code du travail",
+          "severity": "warning",
+          "frequency": "daily"
+        }
+      ]
+    },
+    {
+      "name": "Diplômes et qualifications",
+      "checks": [
+        {
+          "id": "DIPL-001",
+          "label": "Tout pharmacien en exercice possède un diplôme d'État de docteur en pharmacie valide",
+          "regulation": "Art. L4221-1 CSP",
+          "severity": "critical",
+          "frequency": "monthly"
+        },
+        {
+          "id": "DIPL-002",
+          "label": "Tout préparateur possède un BP Préparateur en pharmacie ou un DEUST",
+          "regulation": "Art. L4241-1 CSP",
+          "severity": "critical",
+          "frequency": "monthly"
+        },
+        {
+          "id": "DIPL-003",
+          "label": "Les étudiants en pharmacie sont inscrits en 3ème année minimum",
+          "regulation": "Art. L4241-10 CSP",
+          "severity": "critical",
+          "frequency": "monthly"
+        }
+      ]
+    },
+    {
+      "name": "Formation Continue (DPC)",
+      "checks": [
+        {
+          "id": "DPC-001",
+          "label": "Chaque pharmacien a suivi au moins une action DPC au cours des 3 dernières années",
+          "regulation": "Art. R4021-1 CSP",
+          "severity": "warning",
+          "frequency": "quarterly"
+        },
+        {
+          "id": "DPC-002",
+          "label": "Chaque préparateur a suivi au moins une formation continue en lien avec l'exercice officinal",
+          "regulation": "Arrêté du 28 nov. 2016",
+          "severity": "warning",
+          "frequency": "quarterly"
+        }
+      ]
+    },
+    {
+      "name": "Substances contrôlées",
+      "checks": [
+        {
+          "id": "CTRL-001",
+          "label": "Seuls les pharmaciens et préparateurs qualifiés manipulent les substances contrôlées",
+          "regulation": "Art. R5132-1 CSP",
+          "severity": "critical",
+          "frequency": "daily"
+        },
+        {
+          "id": "CTRL-002",
+          "label": "Le registre des stupéfiants est tenu à jour par un pharmacien",
+          "regulation": "Art. R5132-35 CSP",
+          "severity": "critical",
+          "frequency": "daily"
+        }
+      ]
+    },
+    {
+      "name": "Congés et absences",
+      "checks": [
+        {
+          "id": "LEAVE-001",
+          "label": "Tout arrêt maladie de plus de 3 jours est justifié par un certificat médical",
+          "regulation": "Art. L1226-1 Code du travail",
+          "severity": "warning",
+          "frequency": "on_event"
+        },
+        {
+          "id": "LEAVE-002",
+          "label": "Les congés payés principaux (2 semaines) sont pris entre le 1er mai et le 31 octobre",
+          "regulation": "Art. L3141-13 Code du travail",
+          "severity": "info",
+          "frequency": "annual"
+        },
+        {
+          "id": "LEAVE-003",
+          "label": "L'employeur respecte un délai de prévenance de 1 mois pour le refus de congés",
+          "regulation": "Art. L3141-16 Code du travail",
+          "severity": "warning",
+          "frequency": "on_event"
+        }
+      ]
+    }
+  ],
+  "seasonal_alerts": [
+    {
+      "period": "Octobre-Mars",
+      "label": "Saison grippale — Renforcement conseillé des effectifs",
+      "staffing_increase_percent": 15
+    },
+    {
+      "period": "Septembre",
+      "label": "Rentrée scolaire — Pic de fréquentation",
+      "staffing_increase_percent": 10
+    },
+    {
+      "period": "Décembre",
+      "label": "Fêtes de fin d'année — Gestion des gardes et congés",
+      "staffing_increase_percent": 10
+    },
+    {
+      "period": "Juillet-Août",
+      "label": "Période estivale — Gestion des congés et remplacements",
+      "staffing_increase_percent": 0
+    }
+  ]
+}

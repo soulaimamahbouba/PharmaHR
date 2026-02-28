@@ -1,0 +1,553 @@
+[
+  {
+    "id": "EMP001",
+    "first_name": "Marie",
+    "last_name": "Dupont",
+    "email": "marie.dupont@pharmacie-centrale.fr",
+    "phone": "06 12 34 56 78",
+    "role": "pharmacien_titulaire",
+    "contract_type": "CDI",
+    "weekly_hours": 35,
+    "hire_date": "2015-03-15",
+    "is_active": true,
+    "diplomas": [
+      {
+        "name": "Diplôme d'État de Docteur en Pharmacie",
+        "institution": "Université Paris-Saclay",
+        "date_obtained": "2010-07-01",
+        "expiry_date": null,
+        "is_valid": true
+      }
+    ],
+    "certifications": [
+      {
+        "name": "DPC — Pharmacovigilance avancée",
+        "issuing_body": "ANDPC",
+        "date_obtained": "2024-06-15",
+        "expiry_date": "2027-06-15",
+        "is_mandatory": true,
+        "dpc_compliant": true
+      },
+      {
+        "name": "Vaccination en officine",
+        "issuing_body": "Ordre des Pharmaciens",
+        "date_obtained": "2023-09-01",
+        "expiry_date": "2026-09-01",
+        "is_mandatory": false,
+        "dpc_compliant": true
+      }
+    ],
+    "leave_balance": {
+      "conges_payes": 22.0,
+      "rtt": 8.0,
+      "conges_maladie_pris": 2,
+      "conges_formation": 5.0,
+      "conges_exceptionnels": 0.0
+    },
+    "availability": {
+      "lundi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "journée"},
+      "mardi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "journée"},
+      "mercredi": {"available": true, "start_time": "08:30", "end_time": "13:00", "preference": "matin"},
+      "jeudi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "journée"},
+      "vendredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "journée"},
+      "samedi": {"available": true, "start_time": "09:00", "end_time": "13:00", "preference": "matin"},
+      "dimanche": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"}
+    }
+  },
+  {
+    "id": "EMP002",
+    "first_name": "Jean-Pierre",
+    "last_name": "Martin",
+    "email": "jp.martin@pharmacie-centrale.fr",
+    "phone": "06 23 45 67 89",
+    "role": "pharmacien_adjoint",
+    "contract_type": "CDI",
+    "weekly_hours": 35,
+    "hire_date": "2018-09-01",
+    "is_active": true,
+    "diplomas": [
+      {
+        "name": "Diplôme d'État de Docteur en Pharmacie",
+        "institution": "Université de Bordeaux",
+        "date_obtained": "2016-06-20",
+        "expiry_date": null,
+        "is_valid": true
+      }
+    ],
+    "certifications": [
+      {
+        "name": "DPC — Conseil en dermocosmétique",
+        "issuing_body": "ANDPC",
+        "date_obtained": "2024-01-10",
+        "expiry_date": "2027-01-10",
+        "is_mandatory": true,
+        "dpc_compliant": true
+      }
+    ],
+    "leave_balance": {
+      "conges_payes": 25.0,
+      "rtt": 10.0,
+      "conges_maladie_pris": 0,
+      "conges_formation": 3.0,
+      "conges_exceptionnels": 0.0
+    },
+    "availability": {
+      "lundi": {"available": true, "start_time": "09:00", "end_time": "19:00", "preference": "journée"},
+      "mardi": {"available": true, "start_time": "09:00", "end_time": "19:00", "preference": "journée"},
+      "mercredi": {"available": true, "start_time": "09:00", "end_time": "19:00", "preference": "journée"},
+      "jeudi": {"available": true, "start_time": "09:00", "end_time": "19:00", "preference": "journée"},
+      "vendredi": {"available": true, "start_time": "09:00", "end_time": "19:00", "preference": "journée"},
+      "samedi": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"},
+      "dimanche": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"}
+    }
+  },
+  {
+    "id": "EMP003",
+    "first_name": "Sophie",
+    "last_name": "Bernard",
+    "email": "sophie.bernard@pharmacie-centrale.fr",
+    "phone": "06 34 56 78 90",
+    "role": "pharmacien_adjoint",
+    "contract_type": "CDI",
+    "weekly_hours": 28,
+    "hire_date": "2020-01-15",
+    "is_active": true,
+    "diplomas": [
+      {
+        "name": "Diplôme d'État de Docteur en Pharmacie",
+        "institution": "Université de Lyon",
+        "date_obtained": "2018-07-10",
+        "expiry_date": null,
+        "is_valid": true
+      }
+    ],
+    "certifications": [
+      {
+        "name": "DPC — Prise en charge du diabète",
+        "issuing_body": "ANDPC",
+        "date_obtained": "2023-03-20",
+        "expiry_date": "2026-03-20",
+        "is_mandatory": true,
+        "dpc_compliant": true
+      }
+    ],
+    "leave_balance": {
+      "conges_payes": 18.0,
+      "rtt": 6.0,
+      "conges_maladie_pris": 1,
+      "conges_formation": 4.0,
+      "conges_exceptionnels": 2.0
+    },
+    "availability": {
+      "lundi": {"available": true, "start_time": "08:30", "end_time": "16:30", "preference": "matin"},
+      "mardi": {"available": true, "start_time": "08:30", "end_time": "16:30", "preference": "matin"},
+      "mercredi": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"},
+      "jeudi": {"available": true, "start_time": "08:30", "end_time": "16:30", "preference": "matin"},
+      "vendredi": {"available": true, "start_time": "08:30", "end_time": "16:30", "preference": "matin"},
+      "samedi": {"available": true, "start_time": "09:00", "end_time": "13:00", "preference": "matin"},
+      "dimanche": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"}
+    }
+  },
+  {
+    "id": "EMP004",
+    "first_name": "Lucas",
+    "last_name": "Petit",
+    "email": "lucas.petit@pharmacie-centrale.fr",
+    "phone": "06 45 67 89 01",
+    "role": "préparateur",
+    "contract_type": "CDI",
+    "weekly_hours": 35,
+    "hire_date": "2019-06-01",
+    "is_active": true,
+    "diplomas": [
+      {
+        "name": "BP Préparateur en Pharmacie",
+        "institution": "CFA Pharmacie Paris",
+        "date_obtained": "2017-06-30",
+        "expiry_date": null,
+        "is_valid": true
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Habilitation préparations magistrales",
+        "issuing_body": "ARS Île-de-France",
+        "date_obtained": "2022-11-01",
+        "expiry_date": "2025-11-01",
+        "is_mandatory": true,
+        "dpc_compliant": false
+      }
+    ],
+    "leave_balance": {
+      "conges_payes": 20.0,
+      "rtt": 10.0,
+      "conges_maladie_pris": 3,
+      "conges_formation": 5.0,
+      "conges_exceptionnels": 0.0
+    },
+    "availability": {
+      "lundi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "mardi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "mercredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "jeudi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "vendredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "samedi": {"available": true, "start_time": "09:00", "end_time": "13:00", "preference": "matin"},
+      "dimanche": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"}
+    }
+  },
+  {
+    "id": "EMP005",
+    "first_name": "Camille",
+    "last_name": "Moreau",
+    "email": "camille.moreau@pharmacie-centrale.fr",
+    "phone": "06 56 78 90 12",
+    "role": "préparateur",
+    "contract_type": "CDI",
+    "weekly_hours": 35,
+    "hire_date": "2021-03-01",
+    "is_active": true,
+    "diplomas": [
+      {
+        "name": "BP Préparateur en Pharmacie",
+        "institution": "CFA Pharmacie Lyon",
+        "date_obtained": "2019-06-30",
+        "expiry_date": null,
+        "is_valid": true
+      },
+      {
+        "name": "DEUST Préparateur Technicien en Pharmacie",
+        "institution": "Université Claude Bernard Lyon 1",
+        "date_obtained": "2020-09-15",
+        "expiry_date": null,
+        "is_valid": true
+      }
+    ],
+    "certifications": [
+      {
+        "name": "DPC — Dispensation des médicaments",
+        "issuing_body": "ANDPC",
+        "date_obtained": "2024-02-01",
+        "expiry_date": "2027-02-01",
+        "is_mandatory": true,
+        "dpc_compliant": true
+      }
+    ],
+    "leave_balance": {
+      "conges_payes": 25.0,
+      "rtt": 10.0,
+      "conges_maladie_pris": 0,
+      "conges_formation": 5.0,
+      "conges_exceptionnels": 0.0
+    },
+    "availability": {
+      "lundi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "mardi": {"available": true, "start_time": "12:00", "end_time": "19:00", "preference": "après-midi"},
+      "mercredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "jeudi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "vendredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "samedi": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"},
+      "dimanche": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"}
+    }
+  },
+  {
+    "id": "EMP006",
+    "first_name": "Antoine",
+    "last_name": "Leroy",
+    "email": "antoine.leroy@pharmacie-centrale.fr",
+    "phone": "06 67 89 01 23",
+    "role": "préparateur",
+    "contract_type": "CDD",
+    "weekly_hours": 35,
+    "hire_date": "2025-09-01",
+    "is_active": true,
+    "diplomas": [
+      {
+        "name": "BP Préparateur en Pharmacie",
+        "institution": "CFA Pharmacie Marseille",
+        "date_obtained": "2023-06-30",
+        "expiry_date": null,
+        "is_valid": true
+      }
+    ],
+    "certifications": [],
+    "leave_balance": {
+      "conges_payes": 12.0,
+      "rtt": 5.0,
+      "conges_maladie_pris": 0,
+      "conges_formation": 2.0,
+      "conges_exceptionnels": 0.0
+    },
+    "availability": {
+      "lundi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "mardi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "mercredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "jeudi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "vendredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "samedi": {"available": true, "start_time": "09:00", "end_time": "13:00", "preference": "matin"},
+      "dimanche": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"}
+    }
+  },
+  {
+    "id": "EMP007",
+    "first_name": "Émilie",
+    "last_name": "Rousseau",
+    "email": "emilie.rousseau@pharmacie-centrale.fr",
+    "phone": "06 78 90 12 34",
+    "role": "étudiant",
+    "contract_type": "CDD",
+    "weekly_hours": 24,
+    "hire_date": "2025-10-01",
+    "is_active": true,
+    "diplomas": [
+      {
+        "name": "5ème année Pharmacie (en cours)",
+        "institution": "Université Paris-Descartes",
+        "date_obtained": "2025-09-01",
+        "expiry_date": null,
+        "is_valid": true
+      }
+    ],
+    "certifications": [],
+    "leave_balance": {
+      "conges_payes": 10.0,
+      "rtt": 0.0,
+      "conges_maladie_pris": 0,
+      "conges_formation": 0.0,
+      "conges_exceptionnels": 0.0
+    },
+    "availability": {
+      "lundi": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"},
+      "mardi": {"available": true, "start_time": "14:00", "end_time": "19:00", "preference": "après-midi"},
+      "mercredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "journée"},
+      "jeudi": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"},
+      "vendredi": {"available": true, "start_time": "14:00", "end_time": "19:00", "preference": "après-midi"},
+      "samedi": {"available": true, "start_time": "09:00", "end_time": "17:00", "preference": "journée"},
+      "dimanche": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"}
+    }
+  },
+  {
+    "id": "EMP008",
+    "first_name": "Thomas",
+    "last_name": "Garcia",
+    "email": "thomas.garcia@pharmacie-centrale.fr",
+    "phone": "06 89 01 23 45",
+    "role": "étudiant",
+    "contract_type": "CDD",
+    "weekly_hours": 20,
+    "hire_date": "2025-11-01",
+    "is_active": true,
+    "diplomas": [
+      {
+        "name": "4ème année Pharmacie (en cours)",
+        "institution": "Université Paris-Saclay",
+        "date_obtained": "2025-09-01",
+        "expiry_date": null,
+        "is_valid": true
+      }
+    ],
+    "certifications": [],
+    "leave_balance": {
+      "conges_payes": 8.0,
+      "rtt": 0.0,
+      "conges_maladie_pris": 1,
+      "conges_formation": 0.0,
+      "conges_exceptionnels": 0.0
+    },
+    "availability": {
+      "lundi": {"available": true, "start_time": "14:00", "end_time": "19:00", "preference": "après-midi"},
+      "mardi": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"},
+      "mercredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "journée"},
+      "jeudi": {"available": true, "start_time": "14:00", "end_time": "19:00", "preference": "après-midi"},
+      "vendredi": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"},
+      "samedi": {"available": true, "start_time": "09:00", "end_time": "17:00", "preference": "journée"},
+      "dimanche": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"}
+    }
+  },
+  {
+    "id": "EMP009",
+    "first_name": "Nathalie",
+    "last_name": "Dubois",
+    "email": "nathalie.dubois@pharmacie-centrale.fr",
+    "phone": "06 90 12 34 56",
+    "role": "rayonniste",
+    "contract_type": "CDI",
+    "weekly_hours": 35,
+    "hire_date": "2022-04-01",
+    "is_active": true,
+    "diplomas": [
+      {
+        "name": "CAP Employé de commerce multi-spécialités",
+        "institution": "Lycée professionnel du Commerce, Paris",
+        "date_obtained": "2020-07-01",
+        "expiry_date": null,
+        "is_valid": true
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Formation hygiène et sécurité en officine",
+        "issuing_body": "OPCO EP",
+        "date_obtained": "2023-05-15",
+        "expiry_date": "2026-05-15",
+        "is_mandatory": false,
+        "dpc_compliant": false
+      }
+    ],
+    "leave_balance": {
+      "conges_payes": 25.0,
+      "rtt": 10.0,
+      "conges_maladie_pris": 0,
+      "conges_formation": 3.0,
+      "conges_exceptionnels": 0.0
+    },
+    "availability": {
+      "lundi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "mardi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "mercredi": {"available": true, "start_time": "08:30", "end_time": "13:00", "preference": "matin"},
+      "jeudi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "vendredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "samedi": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"},
+      "dimanche": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"}
+    }
+  },
+  {
+    "id": "EMP010",
+    "first_name": "Karim",
+    "last_name": "Benali",
+    "email": "karim.benali@pharmacie-centrale.fr",
+    "phone": "06 01 23 45 67",
+    "role": "rayonniste",
+    "contract_type": "CDI",
+    "weekly_hours": 28,
+    "hire_date": "2023-01-15",
+    "is_active": true,
+    "diplomas": [
+      {
+        "name": "Bac Pro Commerce",
+        "institution": "Lycée Jean Jaurès, Paris",
+        "date_obtained": "2021-07-01",
+        "expiry_date": null,
+        "is_valid": true
+      }
+    ],
+    "certifications": [],
+    "leave_balance": {
+      "conges_payes": 20.0,
+      "rtt": 8.0,
+      "conges_maladie_pris": 2,
+      "conges_formation": 3.0,
+      "conges_exceptionnels": 0.0
+    },
+    "availability": {
+      "lundi": {"available": true, "start_time": "12:00", "end_time": "19:00", "preference": "après-midi"},
+      "mardi": {"available": true, "start_time": "08:30", "end_time": "16:30", "preference": "matin"},
+      "mercredi": {"available": true, "start_time": "08:30", "end_time": "16:30", "preference": "matin"},
+      "jeudi": {"available": true, "start_time": "12:00", "end_time": "19:00", "preference": "après-midi"},
+      "vendredi": {"available": true, "start_time": "08:30", "end_time": "16:30", "preference": "matin"},
+      "samedi": {"available": true, "start_time": "09:00", "end_time": "13:00", "preference": "matin"},
+      "dimanche": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"}
+    }
+  },
+  {
+    "id": "EMP011",
+    "first_name": "Claire",
+    "last_name": "Fontaine",
+    "email": "claire.fontaine@pharmacie-centrale.fr",
+    "phone": "06 12 45 78 90",
+    "role": "préparateur",
+    "contract_type": "CDI",
+    "weekly_hours": 35,
+    "hire_date": "2017-08-01",
+    "is_active": true,
+    "diplomas": [
+      {
+        "name": "BP Préparateur en Pharmacie",
+        "institution": "CFA Pharmacie Toulouse",
+        "date_obtained": "2015-06-30",
+        "expiry_date": null,
+        "is_valid": true
+      }
+    ],
+    "certifications": [
+      {
+        "name": "DPC — Accompagnement patients chroniques",
+        "issuing_body": "ANDPC",
+        "date_obtained": "2023-11-01",
+        "expiry_date": "2026-04-15",
+        "is_mandatory": true,
+        "dpc_compliant": true
+      },
+      {
+        "name": "Habilitation préparations magistrales",
+        "issuing_body": "ARS Île-de-France",
+        "date_obtained": "2021-06-01",
+        "expiry_date": "2026-06-01",
+        "is_mandatory": true,
+        "dpc_compliant": false
+      }
+    ],
+    "leave_balance": {
+      "conges_payes": 15.0,
+      "rtt": 7.0,
+      "conges_maladie_pris": 5,
+      "conges_formation": 2.0,
+      "conges_exceptionnels": 0.0
+    },
+    "availability": {
+      "lundi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "journée"},
+      "mardi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "journée"},
+      "mercredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "journée"},
+      "jeudi": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"},
+      "vendredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "journée"},
+      "samedi": {"available": true, "start_time": "09:00", "end_time": "13:00", "preference": "matin"},
+      "dimanche": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"}
+    }
+  },
+  {
+    "id": "EMP012",
+    "first_name": "Hugo",
+    "last_name": "Lefebvre",
+    "email": "hugo.lefebvre@pharmacie-centrale.fr",
+    "phone": "06 23 56 89 01",
+    "role": "préparateur",
+    "contract_type": "intérim",
+    "weekly_hours": 35,
+    "hire_date": "2025-12-01",
+    "is_active": true,
+    "diplomas": [
+      {
+        "name": "BP Préparateur en Pharmacie",
+        "institution": "CFA Pharmacie Nantes",
+        "date_obtained": "2022-06-30",
+        "expiry_date": null,
+        "is_valid": true
+      }
+    ],
+    "certifications": [
+      {
+        "name": "DPC — Bon usage des antibiotiques",
+        "issuing_body": "ANDPC",
+        "date_obtained": "2024-09-01",
+        "expiry_date": "2027-09-01",
+        "is_mandatory": true,
+        "dpc_compliant": true
+      }
+    ],
+    "leave_balance": {
+      "conges_payes": 5.0,
+      "rtt": 2.0,
+      "conges_maladie_pris": 0,
+      "conges_formation": 1.0,
+      "conges_exceptionnels": 0.0
+    },
+    "availability": {
+      "lundi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "mardi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "mercredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "jeudi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "vendredi": {"available": true, "start_time": "08:30", "end_time": "19:00", "preference": "flexible"},
+      "samedi": {"available": true, "start_time": "09:00", "end_time": "17:00", "preference": "journée"},
+      "dimanche": {"available": false, "start_time": null, "end_time": null, "preference": "flexible"}
+    }
+  }
+]
