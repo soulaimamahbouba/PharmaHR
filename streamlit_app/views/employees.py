@@ -127,7 +127,7 @@ def render():
                     for d in emp.diplomas:
                         st.markdown(
                             f"  • **{d.name}** — {d.institution} "
-                            f"({d.year})"
+                            f"({d.date_obtained.strftime('%Y')})"
                         )
                 else:
                     st.caption("Aucun diplôme enregistré")
@@ -136,7 +136,7 @@ def render():
                 st.markdown("**📜 Certifications**")
                 if emp.certifications:
                     for c in emp.certifications:
-                        status = "✅" if c.is_valid else "❌ Expirée"
+                        status = "❌ Expirée" if c.is_expired else "✅"
                         expiry = c.expiry_date.strftime("%d/%m/%Y") if c.expiry_date else "—"
                         dpc = "🏥 DPC" if c.dpc_compliant else ""
                         st.markdown(
@@ -151,30 +151,32 @@ def render():
                 st.markdown("**🏖️ Solde de congés**")
                 lb = emp.leave_balance
                 c1, c2, c3, c4 = st.columns(4)
-                c1.metric("CP Restants", f"{lb.annual_leave_remaining}j")
-                c2.metric("RTT Restants", f"{lb.rtt_remaining}j")
-                c3.metric("CP Pris", f"{lb.annual_leave_taken}j")
-                c4.metric("RTT Pris", f"{lb.rtt_taken}j")
+                c1.metric("CP Restants", f"{lb.conges_payes}j")
+                c2.metric("RTT Restants", f"{lb.rtt}j")
+                c3.metric("Maladie Pris", f"{lb.conges_maladie_pris}j")
+                c4.metric("Formation", f"{lb.conges_formation}j")
 
                 # Barre de progression CP
-                if lb.annual_leave_acquired > 0:
-                    usage_pct = lb.annual_leave_taken / lb.annual_leave_acquired
+                if lb.conges_payes >= 0:
+                    max_cp = 25.0  # Standard annual CP allocation
+                    taken = max_cp - lb.conges_payes
+                    usage_pct = taken / max_cp if max_cp > 0 else 0
                     st.progress(
-                        min(usage_pct, 1.0),
-                        text=f"CP utilisés : {lb.annual_leave_taken}/{lb.annual_leave_acquired}",
+                        min(max(usage_pct, 0.0), 1.0),
+                        text=f"CP utilisés : {taken:.0f}/{max_cp:.0f}",
                     )
 
             # Disponibilités
-            if emp.weekly_availability:
+            if emp.availability:
                 st.markdown("---")
                 st.markdown("**📅 Disponibilités hebdomadaires**")
                 avail_data = []
                 day_names = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"]
                 for day_name, attr_name in zip(
                     day_names,
-                    ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+                    ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
                 ):
-                    day = getattr(emp.weekly_availability, attr_name, None)
+                    day = getattr(emp.availability, attr_name, None)
                     if day and day.available:
                         avail_data.append({
                             "Jour": day_name,

@@ -232,12 +232,11 @@ def render():
             if emp.leave_balance:
                 balance_data.append({
                     "Employé": emp.full_name,
-                    "CP Acquis": emp.leave_balance.annual_leave_acquired,
-                    "CP Pris": emp.leave_balance.annual_leave_taken,
-                    "CP Restants": emp.leave_balance.annual_leave_remaining,
-                    "RTT Acquis": emp.leave_balance.rtt_acquired,
-                    "RTT Pris": emp.leave_balance.rtt_taken,
-                    "RTT Restants": emp.leave_balance.rtt_remaining,
+                    "CP Restants": emp.leave_balance.conges_payes,
+                    "RTT Restants": emp.leave_balance.rtt,
+                    "Maladie Pris": emp.leave_balance.conges_maladie_pris,
+                    "Formation Restants": emp.leave_balance.conges_formation,
+                    "Exceptionnels Restants": emp.leave_balance.conges_exceptionnels,
                 })
 
         if balance_data:

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import streamlit as st
 from datetime import datetime
+import asyncio
 
 from src.agent.core import PharmaHRAgent
 
@@ -102,7 +103,22 @@ def render():
         # Traiter le message
         with st.spinner("💭 PharmaHR réfléchit…"):
             try:
-                result = st.session_state.agent.process_message(user_input)
+                try:
+                    loop = asyncio.get_running_loop()
+                except RuntimeError:
+                    loop = None
+
+                if loop and loop.is_running():
+                    import concurrent.futures
+                    with concurrent.futures.ThreadPoolExecutor() as pool:
+                        result = pool.submit(
+                            asyncio.run,
+                            st.session_state.agent.process_message(user_input)
+                        ).result()
+                else:
+                    result = asyncio.run(
+                        st.session_state.agent.process_message(user_input)
+                    )
                 response = result.get("response", "Désolé, je n'ai pas compris votre demande.")
                 intent = result.get("intent", "GENERAL")
 

@@ -94,7 +94,7 @@ class LLMService:
             return response.content
         except Exception as e:
             logger.error("Erreur appel LLM: %s", e)
-            return self._fallback_response(prompt)
+            raise RuntimeError(f"LLM indisponible: {e}") from e
 
     def invoke_structured(
         self,

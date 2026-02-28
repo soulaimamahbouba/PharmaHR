@@ -110,8 +110,8 @@ def render():
                 "rayonniste": "#1565C0",
             }
             for s in day_shifts:
-                start_h, start_m = map(int, s.start_time.split(":"))
-                end_h, end_m = map(int, s.end_time.split(":"))
+                start_h, start_m = s.start_time.hour, s.start_time.minute
+                end_h, end_m = s.end_time.hour, s.end_time.minute
                 role_val = s.role_during_shift.value if s.role_during_shift else "autre"
                 gantt_data.append({
                     "Employé": s.employee_name,

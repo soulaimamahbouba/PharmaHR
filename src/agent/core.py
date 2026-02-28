@@ -161,6 +161,7 @@ class PharmaHRAgent:
         """Gère les requêtes liées aux congés."""
         pending = db_service.get_pending_leave_requests()
         all_requests = db_service.get_all_leave_requests()
+        employees = db_service.get_all_employees()
 
         summary_lines = []
         for lr in pending:
@@ -168,12 +169,41 @@ class PharmaHRAgent:
 
         pending_summary = "\n".join(summary_lines) if summary_lines else "Aucune demande en attente."
 
+        # Chercher un employé spécifique mentionné dans le message
+        message_lower = message.lower()
+        matched_employee = None
+        for emp in employees:
+            if emp.first_name.lower() in message_lower or emp.last_name.lower() in message_lower:
+                matched_employee = emp
+                break
+
+        # Construire le résumé des soldes
+        balance_info = ""
+        if matched_employee and matched_employee.leave_balance:
+            lb = matched_employee.leave_balance
+            balance_info = (
+                f"\n\n🏖️ **Soldes de congés de {matched_employee.full_name} :**\n"
+                f"  • Congés payés restants : **{lb.conges_payes}** jours\n"
+                f"  • RTT restants : **{lb.rtt}** jours\n"
+                f"  • Jours maladie pris : **{lb.conges_maladie_pris}** jours\n"
+                f"  • Formation restants : **{lb.conges_formation}** jours\n"
+                f"  • Exceptionnels restants : **{lb.conges_exceptionnels}** jours"
+            )
+
         try:
             system_prompt = conversation_manager.get_system_prompt()
             context = (
                 f"Demandes de congés en attente ({len(pending)}):\n{pending_summary}\n"
                 f"Total demandes: {len(all_requests)}"
             )
+            if matched_employee and matched_employee.leave_balance:
+                lb = matched_employee.leave_balance
+                context += (
+                    f"\n\nSoldes de {matched_employee.full_name}: "
+                    f"CP={lb.conges_payes}j, RTT={lb.rtt}j, "
+                    f"Maladie pris={lb.conges_maladie_pris}j, "
+                    f"Formation={lb.conges_formation}j"
+                )
             response = llm_service.invoke(
                 f"Contexte:\n{context}\n\nQuestion: {message}",
                 system_message=system_prompt,
@@ -181,7 +211,8 @@ class PharmaHRAgent:
         except Exception:
             response = (
                 f"📋 **Gestion des congés**\n\n"
-                f"**Demandes en attente : {len(pending)}**\n{pending_summary}\n\n"
+                f"**Demandes en attente : {len(pending)}**\n{pending_summary}"
+                f"{balance_info}\n\n"
                 "Utilisez l'onglet Absences pour traiter les demandes."
             )
 
